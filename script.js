@@ -2,8 +2,9 @@ const cardContainer = document.querySelectorAll(".card-container")[0]
 const owaspContainer = document.querySelector("#owasp .owasp-container")
 const search = document.querySelector(".search")
 const input = document.querySelector("#search")
+const nav = document.querySelector("header nav")
 const navLinks = document.querySelector(".nav-links")
-const navlist = document.querySelector(".nav-list")
+const navToggle = document.querySelector(".nav-toggle")
 const reportContainer = document.querySelector(".vulns-list")
 const imageRegex = /<img[^>]*src=["']([^"']+)["'][^>]*>/i;
 const pRegex = /<p[^>]*>([^<]*)<\/p>/i
@@ -13,8 +14,6 @@ let imageUrl = "";
 let readMore = "";
 let newsContent = "";
 let searchQuery = "";
-let rotate = 0;
-let view = false
 
 
 async function fetchFeedData() {
@@ -174,20 +173,25 @@ function callData() {
     fetchNistData();
     fetchHoF();
 }
-navlist.onclick = () => {
-    rotate += 90
-    rotate = rotate == 90 ? 90 : rotate % 90
-    navlist.style.transform = `rotate(${rotate}deg)`
-    view = !view
-    navLinks.style.width = view ? "250px" : "0px"
+function setMenuOpen(open) {
+    nav.classList.toggle("nav-open", open)
+    navToggle.setAttribute("aria-expanded", String(open))
 }
-navLinks.addEventListener("click", () => {
-    if (view) {
-        navLinks.style.width = "0px";
-        rotate += 90
-        rotate = rotate === 90 ? 90 : rotate % 90
-        navlist.style.transform = `rotate(${rotate}deg)`
-        view = !view
+
+navToggle.addEventListener("click", () => {
+    setMenuOpen(!nav.classList.contains("nav-open"))
+})
+
+navLinks.addEventListener("click", (event) => {
+    if (event.target.closest("a") && nav.classList.contains("nav-open")) {
+        setMenuOpen(false)
+    }
+})
+
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && nav.classList.contains("nav-open")) {
+        setMenuOpen(false)
+        navToggle.focus()
     }
 })
 
