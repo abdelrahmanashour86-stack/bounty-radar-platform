@@ -1,0 +1,33 @@
+{
+  "name": "bounty-radar-platform",
+  "version": "0.1.0",
+  "description": "A red-team styled dashboard that puts security news, the OWASP Top 10, bug bounty write-ups and global hacker rankings on one page.",
+  "type": "module",
+  "private": true,
+  "homepage": "https://abdelrahmanashour86-stack.github.io/bounty-radar-platform/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/abdelrahmanashour86-stack/bounty-radar-platform.git"
+  },
+  "bugs": {
+    "url": "https://github.com/abdelrahmanashour86-stack/bounty-radar-platform/issues"
+  },
+  "license": "MIT",
+  "author": "Abdelrahman Ashour",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/serve.mjs dist"
+  },
+  "keywords": [
+    "bug-bounty",
+    "security",
+    "owasp",
+    "dashboard",
+    "cybersecurity",
+    "vanilla-javascript"
+  ]
+}
