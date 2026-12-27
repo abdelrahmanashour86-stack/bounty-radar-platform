@@ -20,7 +20,9 @@
   "scripts": {
     "dev": "node scripts/serve.mjs",
     "build": "node scripts/build.mjs",
-    "preview": "node scripts/serve.mjs dist"
+    "preview": "node scripts/serve.mjs dist",
+    "test": "node --test tests/*.test.mjs",
+    "lint": "eslint ."
   },
   "keywords": [
     "bug-bounty",
@@ -29,5 +31,10 @@
     "dashboard",
     "cybersecurity",
     "vanilla-javascript"
-  ]
+  ],
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1"
+  }
 }

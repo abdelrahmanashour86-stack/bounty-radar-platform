@@ -12,6 +12,7 @@ const assets = [
   "index.html",
   "style.css",
   "script.js",
+  "lib/format.mjs",
   "owasp_top_10_2021.json",
   "globalRanking.json",
   "logo.png",
@@ -26,7 +27,9 @@ async function build() {
   for (const file of assets) {
     const from = path.join(root, file);
     if (!existsSync(from)) throw new Error(`missing asset: ${file}`);
-    await cp(from, path.join(outDir, file));
+    const to = path.join(outDir, file);
+    await mkdir(path.dirname(to), { recursive: true });
+    await cp(from, to);
     totalBytes += (await stat(from)).size;
   }
 
